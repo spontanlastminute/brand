@@ -76,9 +76,9 @@
 <div class="leg"><span><i style="background:var(--orange)"></i>Licitație</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--e30)"></i>Liberă</span><span><i style="background:var(--sand)"></i>Ocupată</span><span><i style="background:repeating-linear-gradient(-45deg,#E6D6C3,#E6D6C3 2px,#FFF6ED 2px,#FFF6ED 4px)"></i>Weekend / sărbătoare</span></div></section>
 <section class="card auc"><div class="t"><span class="live"><i></i>LIVE</span><span class="cd"><span class="em">⏳</span><span data-k="cd"></span></span></div>
 <div class="mx">Oferta maximă: <b data-k="max"></b> <span>• <span data-k="who"></span></span></div>
-<div class="pas">Pas minim: 10 lei · noaptea de <span data-k="night"></span></div>
+<div class="pas">Preț minim <span data-k="min"></span> · pas 10 lei · noaptea de <span data-k="night"></span></div>
 <ul class="hist" id="hist"></ul>
-<div class="btns"><button class="btn p" data-go="bid">Licitează</button><button class="btn g stack" data-buy><span>Cumpără acum</span><b data-k="buy"></b></button></div></section>
+<div class="btns"><button class="btn p" data-go="bid">Licitează</button><button class="btn g stack" data-buy data-buy-btn><span>Cumpără acum</span><b data-k="buy"></b></button></div></section>
 </main></section>
 
 <!-- 3 · Licitare -->
@@ -100,7 +100,7 @@
 <div style="height:8px;flex:none"></div>
 <button class="btn p" id="b-send">Trimite oferta</button>
 <div class="or">SAU</div>
-<button class="btn g" data-buy>Cumpără acum • <span data-k="buyn"></span> lei</button>
+<button class="btn g" data-buy data-buy-btn>Cumpără acum • <span data-k="buyn"></span> lei</button>
 </main></section>
 
 <!-- 5 · Rezervare câștigată -->
@@ -184,7 +184,7 @@
 <div class="ical"><div class="ok">✓</div><div><b>iCal conectat</b><small>Ultima sincronizare: astăzi, 10:48</small></div></div>
 <div class="sec2">Nopțile din această săptămână</div>
 <div class="strip"><div class="bk"><small>Lu</small><b>30</b><em>ocupată</em></div><div class="xl"><small>Ma</small><b>1</b><em>sărbătoare</em></div><div class=""><small>Mi</small><b>2</b><em>azi</em></div><div class="live1"><small>Jo</small><b>3</b><em>live</em></div><div class="live2"><small>Vi</small><b>4</b><em>live</em></div><div class="xl"><small>Sâ</small><b>5</b><em>exclus</em></div><div class="xl"><small>Du</small><b>6</b><em>exclus</em></div></div>
-<div class="prices"><div class="card"><small>Preț minim · 3 dec</small><b>380 lei</b></div><div class="card"><small>Cumpără acum</small><b>550 lei</b></div></div>
+<div class="prices"><button type="button" class="card" data-go="o-pret"><small>Preț minim · 3 dec</small><b data-p="min">380 lei</b></button><button type="button" class="card" data-go="o-pret"><small>Cumpără acum</small><b data-p="buy">550 lei</b></button></div>
 <div class="auto"><span class="em">🏆</span><span>Oferta maximă câștigă automat la închidere. Nu accepți manual.</span></div>
 <section class="card bids"><h4>Oferte live · joi, 3 dec</h4><ol id="o-bids"></ol></section>
 <section class="card pay"><span class="em">💸</span><div><b>Plată la 1–2 zile după check-in</b><small>Banii stau la Stripe până după check-in. Primești restul, minus 5% comision.</small></div></section>
@@ -198,9 +198,73 @@
 <div class="h1" style="font-size:22px;margin-top:2px">Cabana mea <span class="em">🏡</span></div>
 <div class="cabthumb ph p1"><b>Cabana exemplu 1</b></div>
 <div class="ical" style="margin-top:12px"><div class="ok">✓</div><div><b>iCal conectat</b><small>Ultima sincronizare: astăzi, 10:48</small></div></div>
-<div class="prices"><div class="card"><small>Preț minim</small><b>380 lei</b></div><div class="card"><small>Cumpără acum</small><b>550 lei</b></div></div>
+<div class="prices"><button type="button" class="card" data-go="o-pret"><small>Preț minim</small><b data-p="min">380 lei</b></button><button type="button" class="card" data-go="o-pret"><small>Cumpără acum</small><b data-p="buy">550 lei</b></button></div>
 <div class="fac" style="display:flex;flex-wrap:wrap;margin-top:12px"><span><span class="em">📶</span>Wi-Fi</span><span><span class="em">🔥</span>Șemineu</span><span><span class="em">🛁</span>Jacuzzi</span><span><span class="em">👥</span>4 persoane</span></div>
-<div class="soon"><span class="em">🛠️</span><span>Aici îți vei edita poze, descriere și prețuri. Pagina asta e o schiță în prototip.</span></div>
+<button type="button" class="btn p" data-go="o-pret" style="margin-top:16px">Setează prețul minim și nopțile</button>
+<p class="pr-hint" style="margin-top:10px">Aici îți editezi pozele și descrierea. Prețul și nopțile le setezi în pagina următoare.</p>
+</main></section>
+
+<!-- Cabanier · Prețuri și nopți -->
+<section class="screen" id="s-o-pret" aria-label="Prețuri și nopți">
+<header class="top own"><button class="icon-btn" data-back="o-cabana" aria-label="Înapoi"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></button><div class="ttl"><b>Prețuri și nopți</b><span>Cabana exemplu 1</span></div><span class="ex cab-chip">cabanier</span></header>
+<main>
+<p class="lead" style="margin-top:4px">Tu pui prețul minim și alegi nopțile pe Spontan. Clienții le văd doar cu 72 de ore înainte.</p>
+
+<section class="card pr-card">
+<div class="pr-lab"><span class="em">🏷️</span>Preț minim pe noapte</div>
+<div class="stepper" data-pr-step="min">
+<button type="button" data-pr-delta="-10" aria-label="Scade prețul minim">−</button>
+<label class="stepper-in"><input id="pr-min" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" aria-label="Preț minim pe noapte, în lei"><span>lei</span></label>
+<button type="button" data-pr-delta="10" aria-label="Crește prețul minim">+</button>
+</div>
+<p class="pr-help">Sub acest preț nu se acceptă oferte. Cea mai mare ofertă peste minim câștigă automat.</p>
+</section>
+
+<section class="card pr-card">
+<button type="button" class="pr-switch" id="pr-buy-sw" role="switch" aria-checked="true">
+<span><b>Preț Cumpără acum</b><small>Opțional. Închide licitația instant, dacă e peste minim.</small></span>
+<span class="sw" aria-hidden="true"></span>
+</button>
+<div id="pr-buy-wrap">
+<div class="stepper" data-pr-step="buy">
+<button type="button" data-pr-delta="-10" aria-label="Scade prețul Cumpără acum">−</button>
+<label class="stepper-in"><input id="pr-buy" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" aria-label="Preț Cumpără acum, în lei"><span>lei</span></label>
+<button type="button" data-pr-delta="10" aria-label="Crește prețul Cumpără acum">+</button>
+</div>
+<p class="pr-help err hide" id="pr-buy-err">Trebuie să fie peste prețul minim.</p>
+</div>
+</section>
+
+<section class="card pr-card">
+<div class="pr-lab"><span class="em">⏳</span>Când se închide licitația</div>
+<div class="seg" id="pr-close" role="tablist" aria-label="Închidere licitație">
+<button type="button" role="tab" data-pr-close="1">Cu 1 zi înainte</button>
+<button type="button" role="tab" data-pr-close="2">Cu 2 zile înainte</button>
+</div>
+<p class="pr-help">Fără prelungire. Câștigă automat oferta cea mai mare peste minim.</p>
+</section>
+
+<section class="card pr-card pr-cal-card">
+<div class="pr-lab"><span class="em">📅</span>Următoarele 14 nopți</div>
+<div class="pr-wd" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Jo</span><span>Vi</span><span>Sâ</span><span>Du</span></div>
+<div class="pr-grid" id="pr-grid" role="grid" aria-label="Calendar nopți"></div>
+<div class="pr-leg">
+<span><i class="liber"></i>Liber</span>
+<span><i class="spontan"></i>Pe Spontan</span>
+<span><i class="rezervat"></i>Rezervat</span>
+<span><i class="blocat"></i>Blocat</span>
+</div>
+<p class="pr-help">O noapte apare clienților doar cu 72 de ore înainte. Până atunci, o vezi doar tu.</p>
+<div class="pr-night" id="pr-night"></div>
+</section>
+
+<section class="card paywin pr-earn">
+<div class="paywin-hd"><b>Tu primești</b><span class="ex">Comision 5%</span></div>
+<div id="pr-earn"></div>
+<p class="paywin-note" style="margin-bottom:0"><span class="em">🏦</span> Virament la 1–2 zile după check-in, din fondurile ținute de Stripe.</p>
+</section>
+
+<button type="button" class="btn p" id="pr-save" style="margin-top:16px;margin-bottom:8px">Salvează</button>
 </main></section>
 
 <!-- Cabanier · Oferte -->

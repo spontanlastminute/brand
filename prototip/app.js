@@ -7,17 +7,18 @@
 
   /* ---------- date exemplu ---------- */
   var cabins = {
-    1: { id: 1, title: 'Cabana exemplu 1', photo: 'p1', night: 'joi, 3 dec', full: 'joi, 3 dec 2026', checkin: 'joi, 3 dec', checkout: 'vineri, 4 dec', buy: 550, end: T0 + 18 * H + 24 * M,
+    1: { id: 1, title: 'Cabana exemplu 1', photo: 'p1', night: 'joi, 3 dec', full: 'joi, 3 dec 2026', checkin: 'joi, 3 dec', checkout: 'vineri, 4 dec', min: 380, buy: 550, buyOn: true, end: T0 + 18 * H + 24 * M,
          bids: [{ n: 'Ofertant 3', a: 420, t: T0 }, { n: 'Ofertant 1', a: 400, t: T0 - 12 * M }, { n: 'Ofertant 2', a: 390, t: T0 - 40 * M }] },
-    2: { id: 2, title: 'Cabana exemplu 2', photo: 'p2', night: 'vineri, 4 dec', full: 'vineri, 4 dec 2026', checkin: 'vineri, 4 dec', checkout: 'sâmbătă, 5 dec', buy: 520, end: T0 + 30 * H + 12 * M,
+    2: { id: 2, title: 'Cabana exemplu 2', photo: 'p2', night: 'vineri, 4 dec', full: 'vineri, 4 dec 2026', checkin: 'vineri, 4 dec', checkout: 'sâmbătă, 5 dec', min: 280, buy: 520, buyOn: true, end: T0 + 30 * H + 12 * M,
          bids: [{ n: 'Ofertant 1', a: 350, t: T0 }, { n: 'Ofertant 2', a: 330, t: T0 - 25 * M }, { n: 'Ofertant 3', a: 320, t: T0 - 65 * M }] },
-    3: { id: 3, title: 'Cabana exemplu 3', photo: 'p2 p3', night: 'vineri, 4 dec', full: 'vineri, 4 dec 2026', checkin: 'vineri, 4 dec', checkout: 'sâmbătă, 5 dec', buy: 480, end: T0 + 38 * H + 5 * M,
+    3: { id: 3, title: 'Cabana exemplu 3', photo: 'p2 p3', night: 'vineri, 4 dec', full: 'vineri, 4 dec 2026', checkin: 'vineri, 4 dec', checkout: 'sâmbătă, 5 dec', min: 300, buy: 480, buyOn: true, end: T0 + 38 * H + 5 * M,
          bids: [{ n: 'Ofertant 2', a: 380, t: T0 }, { n: 'Ofertant 1', a: 360, t: T0 - 20 * M }, { n: 'Ofertant 3', a: 340, t: T0 - 70 * M }] }
   };
   var state = { cabin: 1, view: 'home', won: { cabin: 1, amount: 420 } };
   var STEP = 10;
 
   function top(c) { return c.bids[0]; }
+  function bidMin(c) { return Math.max(top(c).a + STEP, c.min || 0); }
   function sortBids(c) { c.bids.sort(function (a, b) { return b.a - a.a || b.t - a.t; }); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function fmtCd(c) {
@@ -38,7 +39,8 @@
     cd: fmtCd,
     max: function (c) { return top(c).a + ' lei'; },
     who: function (c) { return who(top(c)); },
-    buy: function (c) { return c.buy + ' lei'; },
+    min: function (c) { return lei(c.min); },
+    buy: function (c) { return lei(c.buy); },
     buyn: function (c) { return c.buy; },
     night: function (c) { return c.night; },
     title: function (c) { return c.title; },
@@ -104,7 +106,7 @@
     $('#o-all').innerHTML = bidRows(cabins[1], 8);
   }
   function renderBidScreen() {
-    var c = cur(), min = top(c).a + STEP;
+    var c = cur(), min = bidMin(c);
     $('#b-min').textContent = '(minim ' + min + ' lei)';
     $('#b-min').classList.remove('errt');
     var ob = $('#outb');
@@ -112,11 +114,150 @@
   }
   function setInput(v) { $('#b-input').value = v; $('#b-inp').classList.remove('err'); }
   function renderAll(animate) {
-    renderBound(); renderHist(animate); renderOwner(); renderBidScreen();
+    renderBound(); renderHist(animate); renderOwner(); renderBidScreen(); renderPartner(); renderPLabels();
+  }
+
+
+  /* ---------- prețuri partener ---------- */
+  var DAYN = ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă'];
+  var MONN = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+  var MONS = ['ian', 'feb', 'mar', 'apr', 'mai', 'iun', 'iul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  var TODAY_P = new Date(2026, 11, 2);
+  function isoOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseIso(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function shortD(d) { return d.getDate() + ' ' + MONS[d.getMonth()]; }
+  function feeOf(n) { return Math.round(n * 0.05 * 100) / 100; }
+  function netOf(n) { return Math.round((n - feeOf(n)) * 100) / 100; }
+  function appearOf(s) { return new Date(parseIso(s).getTime() - 72 * H); }
+  function nightVisible(s) { return appearOf(s).getTime() <= TODAY_P.getTime(); }
+  var NIGHT_SEED = {
+    '2026-12-02': 'liber', '2026-12-03': 'spontan', '2026-12-04': 'spontan',
+    '2026-12-05': 'blocat', '2026-12-06': 'blocat', '2026-12-07': 'liber',
+    '2026-12-08': 'rezervat', '2026-12-09': 'liber', '2026-12-10': 'spontan',
+    '2026-12-11': 'spontan', '2026-12-12': 'blocat', '2026-12-13': 'blocat',
+    '2026-12-14': 'rezervat', '2026-12-15': 'liber'
+  };
+  var partner = { min: 380, buy: 550, buyOn: true, closeDays: 1, nights: {}, sel: '2026-12-03' };
+  Object.keys(NIGHT_SEED).forEach(function (k) { partner.nights[k] = NIGHT_SEED[k]; });
+  function clampLei(n) {
+    n = parseInt(n, 10);
+    if (!n || n < 50) return 50;
+    if (n > 20000) return 20000;
+    return n;
+  }
+  function buyOk() { return !partner.buyOn || partner.buy > partner.min; }
+  function setPartnerPrice(kind, val) {
+    partner[kind] = clampLei(val);
+    var el = kind === 'min' ? $('#pr-min') : $('#pr-buy');
+    if (el && document.activeElement !== el) el.value = partner[kind];
+    renderEarn();
+    renderBuyErr();
+  }
+  function renderBuyErr() {
+    var err = $('#pr-buy-err');
+    if (!err) return;
+    err.classList.toggle('hide', buyOk());
+  }
+  function renderEarn() {
+    var box = $('#pr-earn'); if (!box) return;
+    function block(title, n) {
+      return '<p class="pr-earn-sub">' + title + '</p><ul class="paywin-sum">' +
+        '<li><span>Clientul plătește</span><b>' + lei(n) + '</b></li>' +
+        '<li><span>Comision Spontan 5%</span><b class="fee">− ' + lei(feeOf(n)) + '</b></li>' +
+        '<li class="net"><span>Tu primești</span><b>' + lei(netOf(n)) + '</b></li></ul>';
+    }
+    box.innerHTML = block('La prețul minim', partner.min) + (partner.buyOn ? block('La Cumpără acum', partner.buy) : '');
+  }
+  function renderGrid() {
+    var grid = $('#pr-grid'); if (!grid) return;
+    var html = '', d = new Date(2026, 10, 30), last = new Date(2026, 11, 20);
+    for (; d <= last; d.setDate(d.getDate() + 1)) {
+      var s = isoOf(d), st = partner.nights[s], out = !st;
+      var cls = 'pr-d' + (out ? ' out' : ' ' + st);
+      if (!out && st === 'spontan' && nightVisible(s)) cls += ' now';
+      if (s === partner.sel) cls += ' on';
+      var em = '';
+      if (!out) {
+        em = st === 'spontan' ? (nightVisible(s) ? 'live' : 'spontan') : st;
+      }
+      html += '<button type="button" class="' + cls + '"' + (out ? ' disabled' : ' data-pr-day="' + s + '"') +
+        ' aria-label="' + (out ? d.getDate() : (DAYN[d.getDay()] + ', ' + d.getDate() + ' ' + MONN[d.getMonth()] + ', ' + st)) + '"' +
+        ' aria-pressed="' + (s === partner.sel) + '"><b>' + d.getDate() + '</b>' + (em ? '<em>' + em + '</em>' : '') + '</button>';
+    }
+    grid.innerHTML = html;
+  }
+  function renderNight() {
+    var box = $('#pr-night'); if (!box) return;
+    var s = partner.sel, d = parseIso(s), st = partner.nights[s];
+    var vis = nightVisible(s), app = appearOf(s);
+    var title = DAYN[d.getDay()] + ', ' + d.getDate() + ' ' + MONN[d.getMonth()];
+    var badge = st === 'spontan' ? (vis ? 'Live acum' : 'Pe Spontan') : st === 'rezervat' ? 'Rezervată' : st === 'blocat' ? 'Blocată' : 'Liberă';
+    var bcls = 'st ' + st + (st === 'spontan' && vis ? ' now' : '');
+    var copy = '';
+    if (st === 'rezervat') copy = 'E rezervată, nu o poți scoate la licitație.';
+    else if (st === 'blocat') copy = 'E blocată pentru weekend. Nu apare la licitație.';
+    else if (st === 'spontan' && vis) copy = 'E pe Spontan și o văd clienții acum.';
+    else if (st === 'spontan') copy = 'E pe Spontan. Clienții o vor vedea din ' + shortD(app) + ', cu 72 de ore înainte.';
+    else if (vis) copy = 'E liberă. Dacă o scoți acum, clienții o văd imediat.';
+    else copy = 'E liberă. Dacă o scoți, clienții o vor vedea din ' + shortD(app) + ', cu 72 de ore înainte.';
+    var locked = st === 'rezervat' || st === 'blocat';
+    var listed = st === 'spontan';
+    var tog = '<button type="button" class="pr-switch' + (listed ? ' on' : '') + '" id="pr-list" role="switch" aria-checked="' + listed + '"' +
+      (locked ? ' aria-disabled="true"' : '') + '><span><b>Scoate la licitație</b><small>' +
+      (locked ? 'Nu e disponibilă pentru licitație.' : 'Cea mai mare ofertă peste minim câștigă automat.') +
+      '</small></span><span class="sw" aria-hidden="true"></span></button>';
+    box.innerHTML = '<h3>' + title + '</h3><span class="' + bcls + '">' + badge + '</span><p>' + copy + '</p>' + tog;
+  }
+  function renderPartner() {
+    if (!$('#s-o-pret')) return;
+    var a = $('#pr-min'), b = $('#pr-buy');
+    if (a && document.activeElement !== a) a.value = partner.min;
+    if (b && document.activeElement !== b) b.value = partner.buy;
+    var sw = $('#pr-buy-sw');
+    if (sw) { sw.classList.toggle('on', partner.buyOn); sw.setAttribute('aria-checked', partner.buyOn ? 'true' : 'false'); }
+    var wrap = $('#pr-buy-wrap');
+    if (wrap) wrap.classList.toggle('off', !partner.buyOn);
+    $$('#pr-close [data-pr-close]').forEach(function (el) { el.classList.toggle('on', +el.dataset.prClose === partner.closeDays); });
+    renderBuyErr();
+    renderGrid();
+    renderNight();
+    renderEarn();
+  }
+  function renderPLabels() {
+    $$('[data-p="min"]').forEach(function (el) { el.textContent = lei(cabins[1].min); });
+    $$('[data-p="buy"]').forEach(function (el) { el.textContent = cabins[1].buyOn === false ? 'dezactivat' : lei(cabins[1].buy); });
+    var on = cur().buyOn !== false;
+    $$('[data-buy-btn]').forEach(function (el) { el.classList.toggle('hide', !on); });
+  }
+  function toggleNight() {
+    var st = partner.nights[partner.sel];
+    if (st === 'rezervat' || st === 'blocat') return;
+    partner.nights[partner.sel] = st === 'spontan' ? 'liber' : 'spontan';
+    renderGrid();
+    renderNight();
+  }
+  function savePartner() {
+    if (!buyOk()) { toast('Cumpără acum trebuie să fie peste minim', 'err'); renderBuyErr(); return; }
+    var c = cabins[1];
+    c.min = partner.min;
+    c.buy = partner.buy;
+    c.buyOn = partner.buyOn;
+    c.closeDays = partner.closeDays;
+    renderAll(false);
+    toast('Salvat (prototip)');
+  }
+  function isPartnerLink() {
+    var h = (location.hash || '').replace(/^#\/?/, '').toLowerCase();
+    if (h === 'parteneri') return true;
+    var q = (location.search || '').replace(/^\?/, '');
+    if (!q) return false;
+    return q.split('&').some(function (part) {
+      return decodeURIComponent((part.split('=')[0] || '')).toLowerCase() === 'parteneri';
+    });
   }
 
   /* ---------- navigare ---------- */
-  var TAB = { home: 0, cabin: 1, bid: 1, won: 2, review: 2, account: 3, 'o-panou': 0, 'o-cabana': 1, 'o-oferte': 2, 'o-plati': 3 };
+  var TAB = { home: 0, cabin: 1, bid: 1, won: 2, review: 2, account: 3, 'o-panou': 0, 'o-cabana': 1, 'o-pret': 1, 'o-oferte': 2, 'o-plati': 3 };
   var hn = 0;
   function show(view) {
     state.view = view;
@@ -127,7 +268,7 @@
     $$('.tab', owner ? $('#tabs-owner') : $('#tabs-client')).forEach(function (t, i) { t.classList.toggle('on', i === TAB[view]); });
     $('#status').classList.toggle('light', view === 'cabin');
     var m = $('#s-' + view + ' main'); if (m) m.scrollTop = 0;
-    if (view === 'bid') { var c = cur(); setInput(top(c).a + STEP); }
+    if (view === 'bid') { var c = cur(); setInput(bidMin(c)); }
     if (view === 'account') { var sw = $('#sw-owner'); sw.classList.remove('on'); sw.setAttribute('aria-checked', 'false'); }
     if (view === 'review') showReview();
     renderAll(false);
@@ -163,7 +304,7 @@
 
   /* ---------- licitare ---------- */
   function sendBid() {
-    var c = cur(), min = top(c).a + STEP, inp = $('#b-input');
+    var c = cur(), min = bidMin(c), inp = $('#b-input');
     var v = parseInt(inp.value.replace(/\D/g, ''), 10);
     if (!v || v < min) {
       var box = $('#b-inp'); box.classList.remove('err'); void box.offsetWidth; box.classList.add('err');
@@ -268,6 +409,16 @@
     if (t.closest('#b-send')) { sendBid(); return; }
     if ((el = t.closest('[data-open-sheet]'))) { openSheet(el.dataset.openSheet); return; }
     if ((el = t.closest('[data-close-sheet]'))) { closeSheet(); return; }
+    if ((el = t.closest('[data-pr-delta]'))) {
+      var kind = el.closest('[data-pr-step]').dataset.prStep;
+      setPartnerPrice(kind, partner[kind] + (+el.dataset.prDelta));
+      return;
+    }
+    if ((el = t.closest('[data-pr-day]'))) { partner.sel = el.dataset.prDay; renderGrid(); renderNight(); return; }
+    if ((el = t.closest('[data-pr-close]'))) { partner.closeDays = +el.dataset.prClose; renderPartner(); return; }
+    if (t.closest('#pr-buy-sw')) { partner.buyOn = !partner.buyOn; renderPartner(); return; }
+    if (t.closest('#pr-list')) { toggleNight(); return; }
+    if (t.closest('#pr-save')) { savePartner(); return; }
     if ((el = t.closest('[data-star]'))) { setStars(+el.dataset.star); return; }
     if (t.closest('#rv-send')) { sendReview(); return; }
     if ((el = t.closest('[data-go]'))) { go(el.dataset.go, el.dataset.cabin); return; }
@@ -279,12 +430,18 @@
   });
   $('#b-input').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); $('#b-inp').classList.remove('err'); $('#b-min').classList.remove('errt'); });
   $('#rv-text').addEventListener('input', onReviewInput);
+  function onPriceInput(el) { el.value = el.value.replace(/\D/g, ''); }
+  $('#pr-min').addEventListener('input', function () { onPriceInput(this); });
+  $('#pr-buy').addEventListener('input', function () { onPriceInput(this); });
+  $('#pr-min').addEventListener('blur', function () { setPartnerPrice('min', this.value); this.value = partner.min; });
+  $('#pr-buy').addEventListener('blur', function () { setPartnerPrice('buy', this.value); this.value = partner.buy; });
   $('#rv-grade').classList.add('idle');
   setStars(0);
 
   /* ---------- pornire ---------- */
-  try { history.replaceState({ n: 0, v: 'home', c: 1 }, ''); } catch (e) {}
-  show('home');
+  var partnerStart = isPartnerLink();
+  try { history.replaceState({ n: 0, v: partnerStart ? 'o-pret' : 'home', c: 1 }, ''); } catch (e) {}
+  show(partnerStart ? 'o-pret' : 'home');
   setInterval(tickCd, 1000);
   setInterval(function () { renderHist(false); }, 15000);
 
@@ -297,7 +454,10 @@
     setTimeout(function () { sp.classList.add('gone'); }, fast ? 180 : 330);
   }
   sp.addEventListener('pointerdown', function () { end(true); });
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (partnerStart) {
+    ended = true;
+    sp.classList.add('leave', 'gone', 'fast');
+  } else if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     sp.classList.add('static');
     setTimeout(function () { end(); }, 1100);
   } else {
