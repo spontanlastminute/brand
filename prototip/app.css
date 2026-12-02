@@ -264,7 +264,7 @@ main>*{flex-shrink:0}
 html,body{font-family:"Nunito","Noto Color Emoji",sans-serif;color:var(--espresso);-webkit-font-smoothing:antialiased;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--cream);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;touch-action:manipulation}
 body{-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;appearance:none;-webkit-appearance:none;text-align:inherit}
-input{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
+input,textarea{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .app{position:relative;width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--cream)}
 .stage{flex:1;min-height:0;position:relative}
@@ -431,3 +431,28 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .top.own .pillbtn{height:32px;padding:0 11px 0 8px;font-size:12px;gap:4px}
 .top.own .pillbtn svg{width:15px;height:15px}
 .lead b{font-weight:800;color:var(--espresso);white-space:nowrap}
+
+/* review */
+.btn:disabled,.btn[disabled]{opacity:.4;box-shadow:none;pointer-events:none;transform:none}
+.rv-cab{display:flex;gap:12px;align-items:center;padding:10px 12px;margin-top:8px}
+.rv-cab .ph{width:72px;height:72px;border-radius:18px;flex:none;box-shadow:var(--shadow-s)}
+.rv-cab b{display:block;font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.2}
+.rv-cab small{display:block;font-size:12px;font-weight:600;color:var(--e70);margin-top:3px;line-height:1.3}
+.rv-stars{display:flex;justify-content:center;gap:4px;margin:6px 0 2px}
+.rv-star{width:48px;height:48px;border:0;background:none;padding:0;cursor:pointer;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.rv-star svg{width:40px;height:40px;fill:none;stroke:var(--e30);stroke-width:1.6;stroke-linejoin:round;transition:transform .12s,fill .15s,stroke .15s}
+.rv-star.on svg{fill:var(--gold);stroke:var(--gold);filter:drop-shadow(0 2px 6px rgba(239,184,77,.45))}
+.rv-star:active svg{transform:scale(.88)}
+.rv-grade{text-align:center;font-size:16px;font-weight:800;min-height:24px;margin:2px 0 12px;color:var(--espresso)}
+.rv-grade.idle{color:var(--e55);font-weight:700;font-size:14px}
+#rv-text{width:100%;min-height:118px;border-radius:20px;border:2px solid var(--e12);background:var(--white);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.4;color:var(--espresso);resize:none;outline:0;display:block}
+#rv-text:focus{border-color:var(--orange);box-shadow:0 0 0 5px rgba(255,122,26,.14)}
+#rv-text::placeholder{color:var(--e30);font-weight:600}
+.rv-count{text-align:right;font-size:11.5px;font-weight:700;color:var(--e55);margin:5px 4px 14px}
+.rv-done{text-align:center;padding:28px 8px 8px}
+.rv-done-ic{width:72px;height:72px;border-radius:50%;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 14px;box-shadow:0 0 0 6px var(--gold-faint)}
+.rv-done h1{font-size:32px;font-weight:900;letter-spacing:-.6px;margin:8px 0 6px;line-height:1.1}
+.rv-done p{font-size:14.5px;font-weight:600;color:var(--e70);line-height:1.4;margin:0 12px 22px}
+@media (prefers-reduced-motion:reduce){
+  .rv-star svg{transition:none}
+}

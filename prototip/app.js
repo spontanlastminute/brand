@@ -106,7 +106,7 @@
   }
 
   /* ---------- navigare ---------- */
-  var TAB = { home: 0, cabin: 1, bid: 1, won: 2, account: 3, 'o-panou': 0, 'o-cabana': 1, 'o-oferte': 2, 'o-plati': 3 };
+  var TAB = { home: 0, cabin: 1, bid: 1, won: 2, review: 2, account: 3, 'o-panou': 0, 'o-cabana': 1, 'o-oferte': 2, 'o-plati': 3 };
   var hn = 0;
   function show(view) {
     state.view = view;
@@ -119,6 +119,7 @@
     var m = $('#s-' + view + ' main'); if (m) m.scrollTop = 0;
     if (view === 'bid') { var c = cur(); setInput(top(c).a + STEP); }
     if (view === 'account') { var sw = $('#sw-owner'); sw.classList.remove('on'); sw.setAttribute('aria-checked', 'false'); }
+    if (view === 'review') showReview();
     renderAll(false);
   }
   function go(view, cabinId) {
@@ -187,6 +188,38 @@
     go('won');
   }
 
+
+  /* ---------- review ---------- */
+  var STAR_L = ['', 'Slab', 'Așa și așa', 'Ok', 'Foarte bine', 'Superb'];
+  var review = { stars: 0, sent: false };
+  function setStars(n) {
+    review.stars = n;
+    $$('.rv-star').forEach(function (s) {
+      var v = +s.dataset.star;
+      s.classList.toggle('on', v <= n);
+      s.setAttribute('aria-checked', v === n ? 'true' : 'false');
+    });
+    var g = $('#rv-grade');
+    g.textContent = STAR_L[n] || 'Alege o notă';
+    g.classList.toggle('idle', n < 1);
+    $('#rv-send').disabled = n < 1;
+  }
+  function showReview() {
+    $('#rv-form').classList.toggle('hide', !!review.sent);
+    $('#rv-thanks').classList.toggle('hide', !review.sent);
+  }
+  function sendReview() {
+    if (review.stars < 1) return;
+    review.sent = true;
+    showReview();
+    var m = $('#s-review main'); if (m) m.scrollTop = 0;
+  }
+  function onReviewInput() {
+    var t = $('#rv-text');
+    if (t.value.length > 300) t.value = t.value.slice(0, 300);
+    $('#rv-count').textContent = t.value.length;
+  }
+
   /* ---------- evenimente ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -210,6 +243,8 @@
       setTimeout(function () { go('o-panou'); }, 380); return;
     }
     if (t.closest('#b-send')) { sendBid(); return; }
+    if ((el = t.closest('[data-star]'))) { setStars(+el.dataset.star); return; }
+    if (t.closest('#rv-send')) { sendReview(); return; }
     if ((el = t.closest('[data-go]'))) { go(el.dataset.go, el.dataset.cabin); return; }
   });
   document.addEventListener('keydown', function (e) {
@@ -217,6 +252,9 @@
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); }
   });
   $('#b-input').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); $('#b-inp').classList.remove('err'); $('#b-min').classList.remove('errt'); });
+  $('#rv-text').addEventListener('input', onReviewInput);
+  $('#rv-grade').classList.add('idle');
+  setStars(0);
 
   /* ---------- pornire ---------- */
   try { history.replaceState({ n: 0, v: 'home', c: 1 }, ''); } catch (e) {}

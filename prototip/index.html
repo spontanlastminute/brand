@@ -120,8 +120,36 @@
 <div><span class="em">🔑</span><span data-w="in"></span></div>
 <div><span class="em">🌅</span><span data-w="out"></span></div></section>
 <button class="btn p" style="margin-top:10px" data-toast="Mesajele vin în versiunea următoare"><span class="em">💬</span>Scrie cabanierului</button>
+<button class="btn g" id="rv-cta" style="margin-top:8px" data-go="review"><span class="em">⭐</span>Lasă un review</button>
 <p class="policy">Anulare: fără rambursare după câștig, ca la o ofertă last-minute. Înainte de închiderea licitației, oferta se putea retrage gratuit.</p>
 </main></section>
+
+<!-- 6 · Review -->
+<section class="screen" id="s-review" aria-label="Lasă un review">
+<header class="top"><button class="icon-btn" data-back="won" aria-label="Înapoi"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></button><div class="ttl"><b>Lasă un review</b></div><span class="ex">date exemplu</span></header>
+<main>
+<div id="rv-form">
+<article class="card rv-cab"><div class="ph" data-photo="w"></div><div><b data-w="title"></b><small data-w="date"></small></div></article>
+<div class="lab" style="text-align:center;margin-top:16px">Cum a fost șederea?</div>
+<div class="rv-stars" role="radiogroup" aria-label="Notă de la 1 la 5 stele"><button type="button" class="rv-star" data-star="1" role="radio" aria-checked="false" aria-label="1 stea, Slab"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.65 5.38 5.95.86-4.3 4.2 1.02 5.94L12 16.9l-5.32 2.8 1.02-5.94-4.3-4.2 5.95-.86z"/></svg></button><button type="button" class="rv-star" data-star="2" role="radio" aria-checked="false" aria-label="2 stele, Așa și așa"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.65 5.38 5.95.86-4.3 4.2 1.02 5.94L12 16.9l-5.32 2.8 1.02-5.94-4.3-4.2 5.95-.86z"/></svg></button><button type="button" class="rv-star" data-star="3" role="radio" aria-checked="false" aria-label="3 stele, Ok"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.65 5.38 5.95.86-4.3 4.2 1.02 5.94L12 16.9l-5.32 2.8 1.02-5.94-4.3-4.2 5.95-.86z"/></svg></button><button type="button" class="rv-star" data-star="4" role="radio" aria-checked="false" aria-label="4 stele, Foarte bine"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.65 5.38 5.95.86-4.3 4.2 1.02 5.94L12 16.9l-5.32 2.8 1.02-5.94-4.3-4.2 5.95-.86z"/></svg></button><button type="button" class="rv-star" data-star="5" role="radio" aria-checked="false" aria-label="5 stele, Superb"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.65 5.38 5.95.86-4.3 4.2 1.02 5.94L12 16.9l-5.32 2.8 1.02-5.94-4.3-4.2 5.95-.86z"/></svg></button></div>
+<div class="rv-grade" id="rv-grade">Alege o notă</div>
+<label class="lab" for="rv-text">Comentariul tău <small>(opțional)</small></label>
+<textarea id="rv-text" maxlength="300" rows="4" placeholder="Cum a fost la cabană?" aria-label="Comentariul tău"></textarea>
+<div class="rv-count"><span id="rv-count">0</span>/300</div>
+<button class="btn p" id="rv-send" disabled>Trimite review-ul</button>
+</div>
+<div id="rv-thanks" class="hide">
+<div class="rv-done">
+<div class="rv-done-ic" aria-hidden="true">🧡</div>
+<span class="badge"><span class="em">✓</span> Review trimis</span>
+<h1>Mulțumim!</h1>
+<p>Review-ul tău îi ajută pe alții să aleagă.</p>
+</div>
+<button class="btn p" data-go="home">Înapoi la căutare</button>
+</div>
+</main></section>
+
+
 
 <!-- Contul meu -->
 <section class="screen" id="s-account" aria-label="Contul meu">
