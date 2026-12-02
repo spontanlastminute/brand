@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Spontan · prototip</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF6ED">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spontan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/photos/cabana-1.jpg" as="image">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+<div class="status" id="status" aria-hidden="true"><span>11:20</span><div class="ic">
+<svg width="18" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/></svg>
+<svg width="17" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 4.2C3.4 2 5.6 1 8 1s4.6 1 7 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.4 6.5C5 5.3 6.5 4.7 8 4.7s3 .6 4.6 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="9.7" r="1.4" fill="currentColor"/></svg>
+<svg width="26" height="12" viewBox="0 0 25 12"><rect x=".6" y="1" width="21" height="10" rx="3" stroke="currentColor" stroke-width="1.2" fill="none" opacity=".6"/><rect x="2.2" y="2.5" width="16.2" height="7" rx="1.8" fill="currentColor"/><rect x="22.6" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".6"/></svg></div></div>
+<div class="stage">
+
+<!-- 1 · Start / căutare -->
+<section class="screen" id="s-home" aria-label="Caută">
+<header class="top"><div class="lockup"><div class="n">Spontan<i>.</i></div><div class="s">LAST MINUTE</div></div><div class="grow"></div><span class="ex">date exemplu</span><button class="icon-btn" data-toast="Nicio notificare nouă" aria-label="Notificări"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg></button></header>
+<main>
+<div style="margin-top:4px"><div class="h1">Hai la munte în seara asta? <span class="em">🏔️</span></div>
+<div class="lead">Mai e loc pentru tine. Nopți libere în Apuseni, la prețul pe care îl alegi tu.</div></div>
+<div class="filters"><button class="chip" data-toast="Filtrele vin în versiunea următoare"><span class="em">📍</span>Apuseni<span class="chv">▾</span></button><button class="chip" data-toast="Filtrele vin în versiunea următoare"><span class="em">🌙</span>3–4 dec<span class="chv">▾</span></button></div>
+<div class="seg" role="tablist"><button class="on" data-seg="list" role="tab">Listă</button><button data-seg="map" role="tab">Hartă</button></div>
+<div class="sect"><h2><span class="em">🔥</span> Libere în următoarele 72h</h2><span>3 cabane</span></div>
+<div id="v-list">
+<article class="card cabin" data-go="cabin" data-cabin="1" tabindex="0" role="button" aria-label="Cabana exemplu 1"><div class="ph p1">
+<div class="tl"><span class="live on-img"><i></i>LIVE</span></div><button class="fav on" data-fav aria-label="Salvează la favorite"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg></button>
+<div class="bl"><span class="cd"><span class="em">⏳</span>se închide în <span data-k="cd" data-c="1"></span></span></div></div>
+<div class="body"><h3>Cabana exemplu 1</h3><div class="meta"><span class="em">📍</span> Zona Apuseni · joi, 3 dec 2026</div>
+<div class="pr"><div class="l"><small>Oferta maximă</small><b data-k="max" data-c="1"></b><em>· <span data-k="who" data-c="1"></span></em></div>
+<div class="r"><small>Cumpără acum</small><b data-k="buy" data-c="1"></b></div></div></div></article>
+<article class="card cabin" data-go="cabin" data-cabin="2" tabindex="0" role="button" aria-label="Cabana exemplu 2"><div class="ph p2">
+<div class="tl"><span class="live on-img"><i></i>LIVE</span></div><button class="fav" data-fav aria-label="Salvează la favorite"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg></button>
+<div class="bl"><span class="cd"><span class="em">⏳</span>se închide în <span data-k="cd" data-c="2"></span></span></div></div>
+<div class="body"><h3>Cabana exemplu 2</h3><div class="meta"><span class="em">📍</span> Zona Apuseni · vineri, 4 dec 2026</div>
+<div class="pr"><div class="l"><small>Oferta maximă</small><b data-k="max" data-c="2"></b><em>· <span data-k="who" data-c="2"></span></em></div>
+<div class="r"><small>Cumpără acum</small><b data-k="buy" data-c="2"></b></div></div></div></article>
+<article class="card cabin" data-go="cabin" data-cabin="3" tabindex="0" role="button" aria-label="Cabana exemplu 3"><div class="ph p2 p3">
+<div class="tl"><span class="live on-img"><i></i>LIVE</span></div><button class="fav" data-fav aria-label="Salvează la favorite"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg></button>
+<div class="bl"><span class="cd"><span class="em">⏳</span>se închide în <span data-k="cd" data-c="3"></span></span></div></div>
+<div class="body"><h3>Cabana exemplu 3</h3><div class="meta"><span class="em">📍</span> Zona Apuseni · vineri, 4 dec 2026</div>
+<div class="pr"><div class="l"><small>Oferta maximă</small><b data-k="max" data-c="3"></b><em>· <span data-k="who" data-c="3"></span></em></div>
+<div class="r"><small>Cumpără acum</small><b data-k="buy" data-c="3"></b></div></div></div></article>
+</div>
+<div id="v-map" class="card map hide"><svg class="bg" viewBox="0 0 350 392" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="350" height="392" fill="#F6E7D2"/><path d="M0 250 C60 190 110 220 170 170 S300 120 350 150 V392 H0Z" fill="#EAD3B4"/><path d="M0 310 C80 270 140 300 210 260 S320 240 350 262 V392 H0Z" fill="#DDBF98"/><path d="M-10 90 C70 60 120 110 190 80 S300 40 360 70" stroke="#BFE0E8" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M20 392 C80 300 120 250 190 210 S290 150 340 20" stroke="#FFF6ED" stroke-width="7" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/><g fill="#6E9A62" opacity=".5"><path d="M40 160l9-20 9 20zM62 170l8-18 8 18zM290 220l9-20 9 20zM312 232l8-18 8 18zM90 330l9-20 9 20z"/></g></svg>
+<span class="tag">hartă exemplu · Apuseni</span>
+<button class="pin" style="left:34%;top:46%" data-go="cabin" data-cabin="1" aria-label="Cabana exemplu 1"><b data-k="max" data-c="1"></b><small>Cabana 1</small></button>
+<button class="pin" style="left:68%;top:34%" data-go="cabin" data-cabin="2" aria-label="Cabana exemplu 2"><b data-k="max" data-c="2"></b><small>Cabana 2</small></button>
+<button class="pin" style="left:56%;top:70%" data-go="cabin" data-cabin="3" aria-label="Cabana exemplu 3"><b data-k="max" data-c="3"></b><small>Cabana 3</small></button></div>
+</main></section>
+
+<!-- 2 · Pagina cabanei -->
+<section class="screen" id="s-cabin" aria-label="Pagina cabanei">
+<div class="hero ph" data-photo>
+<div class="tools"><button class="icon-btn" data-back="home" aria-label="Înapoi"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></button><button class="fav on" style="position:static" data-fav aria-label="Salvează la favorite"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg></button></div>
+<span class="exh">foto și date exemplu</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="cnt">1 / 4</span></div>
+<main><div style="height:calc(188px - var(--st));flex:none"></div>
+<div class="titleblk"><h1 data-k="title">Cabana exemplu 1</h1><div class="loc"><span class="em">📍</span> Zona Apuseni</div><div class="loc lock"><span class="em">🔒</span> Locația exactă și telefonul se arată după plată</div>
+<div class="fac"><span><span class="em">📶</span>Wi-Fi</span><span><span class="em">🔥</span>Șemineu</span><span><span class="em">🛁</span>Jacuzzi</span><span><span class="em">👥</span>4 persoane</span></div></div>
+<section class="card cal"><div class="hd"><b>Disponibilitate · decembrie 2026</b><span>‹›</span></div>
+<div class="wd"><span>Lu</span><span>Ma</span><span>Mi</span><span>Jo</span><span>Vi</span><span>Sâ</span><span>Du</span></div>
+<div class="dg"><div class="d em0"><b></b></div><div class="d xx past"><b>1</b></div><div class="d today past"><b>2</b></div><div class="d au"><b>3</b></div><div class="d au"><b>4</b></div><div class="d xx"><b>5</b></div><div class="d xx"><b>6</b></div><div class="d "><b>7</b></div><div class="d bk"><b>8</b></div><div class="d "><b>9</b></div><div class="d "><b>10</b></div><div class="d "><b>11</b></div><div class="d xx"><b>12</b></div><div class="d xx"><b>13</b></div><div class="d bk"><b>14</b></div><div class="d "><b>15</b></div><div class="d "><b>16</b></div><div class="d "><b>17</b></div><div class="d "><b>18</b></div><div class="d xx"><b>19</b></div><div class="d xx"><b>20</b></div><div class="d "><b>21</b></div><div class="d "><b>22</b></div><div class="d "><b>23</b></div><div class="d "><b>24</b></div><div class="d xx"><b>25</b></div><div class="d xx"><b>26</b></div><div class="d xx"><b>27</b></div><div class="d "><b>28</b></div><div class="d "><b>29</b></div><div class="d "><b>30</b></div><div class="d "><b>31</b></div></div>
+<div class="leg"><span><i style="background:var(--orange)"></i>Licitație</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--e30)"></i>Liberă</span><span><i style="background:var(--sand)"></i>Ocupată</span><span><i style="background:repeating-linear-gradient(-45deg,#E6D6C3,#E6D6C3 2px,#FFF6ED 2px,#FFF6ED 4px)"></i>Weekend / sărbătoare</span></div></section>
+<section class="card auc"><div class="t"><span class="live"><i></i>LIVE</span><span class="cd"><span class="em">⏳</span><span data-k="cd"></span></span></div>
+<div class="mx">Oferta maximă: <b data-k="max"></b> <span>• <span data-k="who"></span></span></div>
+<div class="pas">Pas minim: 10 lei · noaptea de <span data-k="night"></span></div>
+<ul class="hist" id="hist"></ul>
+<div class="btns"><button class="btn p" data-go="bid">Licitează</button><button class="btn g stack" data-buy><span>Cumpără acum</span><b data-k="buy"></b></button></div></section>
+</main></section>
+
+<!-- 3 · Licitare -->
+<section class="screen" id="s-bid" aria-label="Licitare">
+<header class="top"><button class="icon-btn" data-back="cabin" aria-label="Înapoi"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></button><div class="ttl"><b>Licitare</b><span data-k="titleDate"></span></div><span class="ex">exemplu</span>
+<div class="ph" data-photo style="width:40px;height:40px;border-radius:14px;flex:none"></div></header>
+<main>
+<div class="outb" id="outb" role="alert"><span class="em">😮</span><p id="outb-t"></p></div>
+<div class="card cur"><div><small>Oferta maximă acum</small><b data-k="max" id="b-max"></b></div><div class="rt"><span class="live"><i></i>LIVE</span><div><span data-k="who"></span> · <span class="em">⏳</span> <span data-k="cd"></span></div></div></div>
+<div class="lab">Oferta ta <small id="b-min">(minim 430 lei)</small></div>
+<label class="inp" id="b-inp"><input id="b-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" aria-label="Oferta ta, în lei"><span>lei</span></label>
+<div class="chips"><b data-add="10" role="button" tabindex="0">+ 10 lei</b><b data-add="50" role="button" tabindex="0">+ 50 lei</b></div>
+<div class="card cardrow"><div class="cc">VISA</div><div><b>•••• 4242</b><small>Nu se încasează acum — cardul e doar salvat</small></div></div>
+<ul class="rules">
+<li><span class="em">🕊️</span><span>Poți retrage oferta gratuit, oricând înainte de închidere.</span></li>
+<li><span class="em">💳</span><span>Dacă tu câștigi, plata se face automat de pe cardul salvat.</span></li>
+<li><span class="em">⚠️</span><span>După câștig, anularea e fără rambursare.</span></li>
+<li><span class="em">🥈</span><span>Dacă plata nu trece, câștigă a doua ofertă (dacă e peste minim).</span></li></ul>
+<div style="height:8px;flex:none"></div>
+<button class="btn p" id="b-send">Trimite oferta</button>
+<div class="or">SAU</div>
+<button class="btn g" data-buy>Cumpără acum • <span data-k="buyn"></span> lei</button>
+</main></section>
+
+<!-- 5 · Rezervare câștigată -->
+<section class="screen" id="s-won" aria-label="Rezervarea mea">
+<header class="top"><button class="icon-btn" data-back="home" aria-label="Înapoi"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></button><div class="ttl"><b>Rezervarea mea</b></div><span class="ex">date exemplu</span></header>
+<main>
+<div class="win"><div class="conf">
+<i style="left:14px;top:6px;width:8px;height:8px;border-radius:50%;background:#FF7A1A"></i><i style="left:34px;top:34px;width:5px;height:14px;border-radius:3px;background:#EFB84D;transform:rotate(70deg)"></i><i style="left:58px;top:12px;width:11px;height:6px;border-radius:2px;background:#2A1F16;transform:rotate(250deg)"></i><i style="left:40px;top:64px;width:8px;height:8px;border-radius:50%;background:#FFC48A"></i><i style="left:22px;top:86px;width:5px;height:14px;border-radius:3px;background:#F6D78E;transform:rotate(45deg)"></i><i style="left:300px;top:4px;width:11px;height:6px;border-radius:2px;background:#FF9F57;transform:rotate(45deg)"></i><i style="left:318px;top:36px;width:8px;height:8px;border-radius:50%;background:#FF7A1A"></i><i style="left:346px;top:12px;width:5px;height:14px;border-radius:3px;background:#EFB84D;transform:rotate(20deg)"></i><i style="left:372px;top:48px;width:11px;height:6px;border-radius:2px;background:#2A1F16;transform:rotate(110deg)"></i><i style="left:364px;top:78px;width:8px;height:8px;border-radius:50%;background:#FFC48A"></i><i style="left:310px;top:70px;width:5px;height:14px;border-radius:3px;background:#F6D78E;transform:rotate(45deg)"></i><i style="left:88px;top:6px;width:11px;height:6px;border-radius:2px;background:#FF9F57;transform:rotate(250deg)"></i></div>
+<span class="badge" style="position:relative"><span class="em">✓</span> Rezervare confirmată</span>
+<h1 style="position:relative">Ai câștigat! <span class="em">🎉</span></h1><p style="position:relative">Licitația s-a închis. Plata a fost luată automat.</p></div>
+<article class="card res"><div class="ph" data-photo="w"><div class="pt"><b data-w="title"></b><span data-w="date"></span></div><div class="amt" data-w="amt"></div></div>
+<div class="ok"><div class="c">✓</div><div><b>Plată încasată automat</b><small data-w="card"></small></div></div></article>
+<div class="card safe"><span class="em">🛡️</span><div><b>Banii stau în siguranță până după check-in.</b> Cabanierul încasează în 1–2 zile, minus 5% comision. Fondurile sunt ținute de Stripe, nu de Spontan.</div></div>
+<section class="card rev"><h4>Adresa și contact — acum vizibile</h4>
+<div><span class="em">📍</span><span>Str. Exemplu nr. 12, Arieșeni, jud. Alba</span></div>
+<div><span class="em">📞</span><span>Telefon: 0755 000 000 <small>(exemplu)</small></span></div>
+<div><span class="em">🔑</span><span data-w="in"></span></div>
+<div><span class="em">🌅</span><span data-w="out"></span></div></section>
+<button class="btn p" style="margin-top:10px" data-toast="Mesajele vin în versiunea următoare"><span class="em">💬</span>Scrie cabanierului</button>
+<p class="policy">Anulare: fără rambursare după câștig, ca la o ofertă last-minute. Înainte de închiderea licitației, oferta se putea retrage gratuit.</p>
+</main></section>
+
+<!-- Contul meu -->
+<section class="screen" id="s-account" aria-label="Contul meu">
+<header class="top"><div class="ttl"><b>Contul meu</b></div><span class="ex">date exemplu</span></header>
+<main>
+<div class="avatar"><span class="em">😊</span></div>
+<div class="acc-h"><div class="h1" style="font-size:23px">Bun venit în Spontan! <span class="em">👋</span></div><p>Aici vei găsi cardul salvat, notificările și rezervările tale. Pagina asta e doar o schiță în prototip.</p></div>
+<ul class="card menu"><li><span class="em">💳</span>Cardul meu<small>•••• 4242</small></li><li><span class="em">🔔</span>Notificări<small>Activate</small></li><li><span class="em">💬</span>Ajutor și contact<small>în curând</small></li></ul>
+<button class="swrow" id="sw-owner" role="switch" aria-checked="false"><span class="em">🏡</span><span><b>Sunt cabanier</b><small>Ai o cabană? Treci în panoul tău și vezi ofertele live.</small></span><span class="sw"></span></button>
+</main></section>
+
+<!-- 4 · Panou cabanier -->
+<section class="screen" id="s-o-panou" aria-label="Panou cabanier">
+<header class="top own"><div class="lockup"><div class="n">Spontan<i>.</i></div><div class="s">LAST MINUTE</div></div><span class="ex cab-chip">cabanier</span><div class="grow"></div><span class="ex">date exemplu</span><button class="pillbtn" data-go="home" aria-label="Mod client"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Mod client</button></header>
+<main>
+<div class="h1" style="font-size:22px;margin-top:2px">Bună! <span class="em">👋</span> Seara de joi arată așa</div>
+<div class="ical"><div class="ok">✓</div><div><b>iCal conectat</b><small>Ultima sincronizare: astăzi, 10:48</small></div></div>
+<div class="sec2">Nopțile din această săptămână</div>
+<div class="strip"><div class="bk"><small>Lu</small><b>30</b><em>ocupată</em></div><div class="xl"><small>Ma</small><b>1</b><em>sărbătoare</em></div><div class=""><small>Mi</small><b>2</b><em>azi</em></div><div class="live1"><small>Jo</small><b>3</b><em>live</em></div><div class="live2"><small>Vi</small><b>4</b><em>live</em></div><div class="xl"><small>Sâ</small><b>5</b><em>exclus</em></div><div class="xl"><small>Du</small><b>6</b><em>exclus</em></div></div>
+<div class="prices"><div class="card"><small>Preț minim · 3 dec</small><b>380 lei</b></div><div class="card"><small>Cumpără acum</small><b>550 lei</b></div></div>
+<div class="auto"><span class="em">🏆</span><span>Oferta maximă câștigă automat la închidere. Nu accepți manual.</span></div>
+<section class="card bids"><h4>Oferte live · joi, 3 dec</h4><ol id="o-bids"></ol></section>
+<section class="card pay"><span class="em">💸</span><div><b>Plată la 1–2 zile după check-in</b><small>Banii stau la Stripe până după check-in. Primești restul, minus 5% comision.</small></div></section>
+<div class="sub"><span class="em">⭐</span><div><b>Abonament cabanier</b><small>Plan 99 lei / lună · există și 49 lei</small></div><span class="bd">Activ</span></div>
+</main></section>
+
+<!-- Cabanier · Cabana mea -->
+<section class="screen" id="s-o-cabana" aria-label="Cabana mea">
+<header class="top own"><div class="lockup"><div class="n">Spontan<i>.</i></div><div class="s">LAST MINUTE</div></div><span class="ex cab-chip">cabanier</span><div class="grow"></div><span class="ex">date exemplu</span><button class="pillbtn" data-go="home" aria-label="Mod client"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Mod client</button></header>
+<main>
+<div class="h1" style="font-size:22px;margin-top:2px">Cabana mea <span class="em">🏡</span></div>
+<div class="cabthumb ph p1"><b>Cabana exemplu 1</b></div>
+<div class="ical" style="margin-top:12px"><div class="ok">✓</div><div><b>iCal conectat</b><small>Ultima sincronizare: astăzi, 10:48</small></div></div>
+<div class="prices"><div class="card"><small>Preț minim</small><b>380 lei</b></div><div class="card"><small>Cumpără acum</small><b>550 lei</b></div></div>
+<div class="fac" style="display:flex;flex-wrap:wrap;margin-top:12px"><span><span class="em">📶</span>Wi-Fi</span><span><span class="em">🔥</span>Șemineu</span><span><span class="em">🛁</span>Jacuzzi</span><span><span class="em">👥</span>4 persoane</span></div>
+<div class="soon"><span class="em">🛠️</span><span>Aici îți vei edita poze, descriere și prețuri. Pagina asta e o schiță în prototip.</span></div>
+</main></section>
+
+<!-- Cabanier · Oferte -->
+<section class="screen" id="s-o-oferte" aria-label="Oferte">
+<header class="top own"><div class="lockup"><div class="n">Spontan<i>.</i></div><div class="s">LAST MINUTE</div></div><span class="ex cab-chip">cabanier</span><div class="grow"></div><span class="ex">date exemplu</span><button class="pillbtn" data-go="home" aria-label="Mod client"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Mod client</button></header>
+<main>
+<div class="h1" style="font-size:22px;margin-top:2px">Oferte live <span class="em">⚡</span></div>
+<div class="lead">Cabana exemplu 1 · joi, 3 dec · se închide în <b data-k="cd" data-c="1"></b></div>
+<section class="card bids" style="margin-top:12px"><h4>Sortate după mărime · anonime</h4><ol id="o-all"></ol></section>
+<div class="auto"><span class="em">🏆</span><span>Oferta maximă câștigă automat la închidere. Nu accepți manual.</span></div>
+</main></section>
+
+<!-- Cabanier · Plăți -->
+<section class="screen" id="s-o-plati" aria-label="Plăți">
+<header class="top own"><div class="lockup"><div class="n">Spontan<i>.</i></div><div class="s">LAST MINUTE</div></div><span class="ex cab-chip">cabanier</span><div class="grow"></div><span class="ex">date exemplu</span><button class="pillbtn" data-go="home" aria-label="Mod client"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Mod client</button></header>
+<main>
+<div class="h1" style="font-size:22px;margin-top:2px">Plăți <span class="em">💸</span></div>
+<section class="card pay" style="margin-top:12px"><span class="em">🏦</span><div><b>Plată la 1–2 zile după check-in</b><small>Banii stau la Stripe până după check-in. Primești restul, minus 5% comision.</small></div></section>
+<div class="sec2">Ultimele plăți · date exemplu</div>
+<div class="card mini" style="margin-top:0"><span class="em">✅</span><div><b>10 nov 2026</b><small>400 lei − 5% comision</small></div><div class="r">380 lei<small>plătit</small></div></div>
+<div class="card mini"><span class="em">✅</span><div><b>17 nov 2026</b><small>360 lei − 5% comision</small></div><div class="r">342 lei<small>plătit</small></div></div>
+<div class="card mini"><span class="em">⏳</span><div><b>4 dec 2026</b><small>după check-in</small></div><div class="r" style="color:var(--e55)">în așteptare</div></div>
+<div class="soon"><span class="em">🛠️</span><span>Aici vei vedea istoricul complet și contul Stripe. Pagina asta e o schiță în prototip.</span></div>
+</main></section>
+
+</div><!-- /stage -->
+<nav class="tabbar" id="tabs-client"><button class="tab" data-go="home" data-tab="0"><span class="ib"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span>Caută</span></button><button class="tab" data-go="cabin" data-tab="1"><span class="ib"><svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span>Licitații live</span></button><button class="tab" data-go="won" data-tab="2"><span class="ib"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><span>Rezervările mele</span></button><button class="tab" data-go="account" data-tab="3"><span class="ib"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.6 3.8-5.2 7-5.2s5.8 1.6 7 5.2"/></svg></span><span>Contul meu</span></button><div class="home"></div></nav>
+<nav class="tabbar" id="tabs-owner" hidden><button class="tab" data-go="o-panou" data-tab="0"><span class="ib"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2.2"/><rect x="13" y="4" width="7" height="7" rx="2.2"/><rect x="4" y="13" width="7" height="7" rx="2.2"/><rect x="13" y="13" width="7" height="7" rx="2.2"/></svg></span><span>Panou</span></button><button class="tab" data-go="o-cabana" data-tab="1"><span class="ib"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/></svg></span><span>Cabana mea</span></button><button class="tab" data-go="o-oferte" data-tab="2"><span class="ib"><svg viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.8" cy="7" r="1"/><circle cx="4.8" cy="12" r="1"/><circle cx="4.8" cy="17" r="1"/></svg></span><span>Oferte</span></button><button class="tab" data-go="o-plati" data-tab="3"><span class="ib"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M3 10.5h18"/></svg></span><span>Plăți</span></button><div class="home"></div></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span id="toast-t"></span></div>
+
+<div id="splash" role="img" aria-label="Spontan Last Minute"><div class="sp-lock"><div class="sp-w" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">p</span><span style="--i:2">o</span><span style="--i:3">n</span><span style="--i:4">t</span><span style="--i:5">a</span><span style="--i:6">n</span><span class="dot">.</span></div><div class="sp-s">LAST MINUTE</div></div><div class="sp-ph"><div class="p1"></div></div></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
