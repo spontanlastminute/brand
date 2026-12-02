@@ -235,11 +235,11 @@
   sp.addEventListener('pointerdown', function () { end(true); });
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     sp.classList.add('static');
-    setTimeout(function () { end(); }, 800);
+    setTimeout(function () { end(); }, 1100);
   } else {
     var started = false;
-    var start = function () { if (started) return; started = true; sp.classList.add('play'); setTimeout(function () { end(); }, 1050); };
+    var start = function () { if (started) return; started = true; sp.classList.add('play'); setTimeout(function () { end(); }, 2000); };
     if (document.fonts && document.fonts.load) document.fonts.load('800 58px Nunito').then(start, start); else start();
-    setTimeout(start, 350);
+    setTimeout(start, 200);
   }
 })();
