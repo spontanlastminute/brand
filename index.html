@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spontan Last Minute — Fișă de brand</title>
+  <meta name="description" content="Ghid de identitate vizuală Spontan Last Minute. Logo, paletă, fonturi și iconuri de aplicație.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/icon-site.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FFF6ED;
+      --cream2: #FAEEE0;
+      --cream3: #F3E4D4;
+      --espresso: #2C2016;
+      --icon: #2A1F16;
+      --orange: #FF7A1A;
+      --terr: #B95D33;
+      --muted: #786250;
+      --line: #E4D4C2;
+      --white: #FFFFFF;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Nunito, system-ui, sans-serif;
+      font-weight: 500;
+      background: var(--cream);
+      color: var(--espresso);
+      line-height: 1.45;
+    }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 28px 0 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand img { width: 44px; height: 44px; border-radius: 10px; }
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand p { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .btn:hover { text-decoration: none; filter: brightness(1.05); }
+    .hero {
+      padding: 48px 0 24px;
+      text-align: center;
+    }
+    .hero-frame {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 48px 40px;
+    }
+    .hero-frame img { margin: 0 auto; width: min(720px, 100%); }
+    .hero figcaption {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    section { padding: 48px 0 8px; }
+    h2 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 20px;
+    }
+    .grid-3, .grid-2, .grid-4, .icons, .swatches { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .swatches { grid-template-columns: repeat(5, 1fr); }
+    .card {
+      background: var(--cream2);
+      border-radius: 22px;
+      padding: 22px 20px 16px;
+      min-height: 100%;
+    }
+    .card.dark { background: var(--icon); }
+    .card.white { background: var(--white); }
+    .card figcaption, .icon-cell figcaption {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .card.dark figcaption { color: #C9B09A; }
+    .place-icon img { width: min(200px, 70%); margin: 0 auto; }
+    .place-vert img, .lockup img { width: 100%; margin: 0 auto; }
+    .icons { grid-template-columns: repeat(3, 1fr); }
+    .icon-cell {
+      background: var(--cream2);
+      border-radius: 22px;
+      padding: 22px 16px 16px;
+      text-align: center;
+    }
+    .icon-cell h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .icon-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 28px;
+    }
+    .icon-size { text-align: center; }
+    .icon-size img {
+      border-radius: 18%;
+      margin: 0 auto;
+    }
+    .icon-size .s120 { width: 120px; height: 120px; }
+    .icon-size .s60 { width: 60px; height: 60px; }
+    .icon-size span {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .chip {
+      width: 100%;
+      aspect-ratio: 1.35 / 1;
+      border-radius: 18px;
+      border: 1px solid transparent;
+    }
+    .chip.outline { border-color: var(--line); }
+    .swatch figcaption { margin-top: 10px; }
+    .swatch strong { display: block; font-size: 0.95rem; font-weight: 700; }
+    .swatch code {
+      display: block;
+      font-family: Nunito, sans-serif;
+      font-weight: 700;
+      color: var(--orange);
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+    }
+    .swatch em {
+      display: block;
+      font-style: normal;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .fonts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .font-card {
+      background: var(--cream2);
+      border-radius: 22px;
+      padding: 28px 28px 24px;
+    }
+    .font-card .tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .font-card .tag.ok { color: var(--orange); }
+    .font-card .word {
+      font-weight: 700;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      color: var(--orange);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .font-card .lm {
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--terr);
+      margin-left: 0.08em;
+    }
+    .font-card p {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .download {
+      margin: 56px 0 24px;
+      text-align: center;
+      padding: 40px 24px;
+      background: var(--cream2);
+      border-radius: 28px;
+    }
+    .download p { color: var(--muted); margin: 10px 0 22px; font-weight: 600; }
+    footer {
+      padding: 8px 0 48px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-top: 1px solid var(--line);
+      margin-top: 24px;
+      padding-top: 22px;
+    }
+    @media (max-width: 800px) {
+      .grid-3, .grid-2, .swatches, .icons, .fonts { grid-template-columns: 1fr; }
+      header { flex-wrap: wrap; }
+      .hero-frame { padding: 28px 18px; }
+      .icon-row { gap: 20px; }
+    }
+    @media (min-width: 801px) and (max-width: 980px) {
+      .swatches { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="assets/icon-site.png" width="44" height="44" alt="Icon Spontan Last Minute">
+        <div>
+          <h1>Spontan Last Minute</h1>
+          <p>Ghid de identitate vizuală · versiunea 1.4 · 2 decembrie 2026</p>
+        </div>
+      </div>
+      <a class="btn" href="assets/spontan-last-minute-logo.zip" download>Descarcă pachetul logo</a>
+    </header>
+
+    <figure class="hero">
+      <div class="hero-frame">
+        <picture>
+          <source srcset="assets/logo-orizontal-crem.svg" type="image/svg+xml">
+          <img src="assets/logo-orizontal-crem.png" width="720" alt="Logo Spontan Last Minute, icon după Spontan, pe fundal crem">
+        </picture>
+      </div>
+      <figcaption>Lockup principal · icon după „Spontan” · Nunito Bold (font aprobat)</figcaption>
+    </figure>
+
+    <section>
+      <h2>1 · Plasamente icon</h2>
+      <div class="grid-3">
+        <figure class="card place-vert">
+          <picture>
+            <source srcset="assets/logo-vertical-crem.svg" type="image/svg+xml">
+            <img src="assets/logo-vertical-crem.png" alt="Icon deasupra wordmark-ului">
+          </picture>
+          <figcaption>Icon deasupra (stivuit)</figcaption>
+        </figure>
+        <figure class="card place-icon">
+          <picture>
+            <source srcset="assets/simbol.svg" type="image/svg+xml">
+            <img src="assets/simbol.png" alt="Simbol S separat">
+          </picture>
+          <figcaption>Icon separat</figcaption>
+        </figure>
+        <figure class="card lockup">
+          <picture>
+            <source srcset="assets/logo-orizontal-crem.svg" type="image/svg+xml">
+            <img src="assets/logo-orizontal-crem.png" alt="Icon după cuvântul Spontan">
+          </picture>
+          <figcaption>Icon după „Spontan” (principal)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>2 · Variante de culoare · logo orizontal</h2>
+      <div class="grid-2">
+        <figure class="card lockup">
+          <picture>
+            <source srcset="assets/logo-orizontal-crem.svg" type="image/svg+xml">
+            <img src="assets/logo-orizontal-crem.png" alt="Logo color pe fundal crem">
+          </picture>
+          <figcaption>Color pe crem</figcaption>
+        </figure>
+        <figure class="card dark lockup">
+          <picture>
+            <source srcset="assets/logo-orizontal-espresso.svg" type="image/svg+xml">
+            <img src="assets/logo-orizontal-espresso.png" alt="Logo pe fundal espresso">
+          </picture>
+          <figcaption>Crem pe espresso</figcaption>
+        </figure>
+        <figure class="card white lockup">
+          <picture>
+            <source srcset="assets/logo-orizontal-negru.svg" type="image/svg+xml">
+            <img src="assets/logo-orizontal-negru.png" alt="Logo monocrom negru">
+          </picture>
+          <figcaption>Monocrom negru</figcaption>
+        </figure>
+        <figure class="card dark lockup">
+          <picture>
+            <source srcset="assets/logo-orizontal-alb.svg" type="image/svg+xml">
+            <img src="assets/logo-orizontal-alb.png" alt="Logo monocrom alb">
+          </picture>
+          <figcaption>Monocrom alb</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>3 · Iconuri de aplicație</h2>
+      <div class="icons">
+        <div class="icon-cell">
+          <h3>iPhone</h3>
+          <div class="icon-row">
+            <div class="icon-size"><img class="s120" src="assets/icon-iphone.png" width="120" height="120" alt="Icon iPhone 120 pixeli"><span>120 px</span></div>
+            <div class="icon-size"><img class="s60" src="assets/icon-iphone.png" width="60" height="60" alt="Icon iPhone 60 pixeli"><span>60 px</span></div>
+          </div>
+          <figcaption>iOS 1024 px, fără transparență</figcaption>
+        </div>
+        <div class="icon-cell">
+          <h3>Android</h3>
+          <div class="icon-row">
+            <div class="icon-size"><img class="s120" src="assets/icon-android.png" width="120" height="120" alt="Icon Android 120 pixeli"><span>120 px</span></div>
+            <div class="icon-size"><img class="s60" src="assets/icon-android.png" width="60" height="60" alt="Icon Android 60 pixeli"><span>60 px</span></div>
+          </div>
+          <figcaption>Google Play 512 px</figcaption>
+        </div>
+        <div class="icon-cell">
+          <h3>Site</h3>
+          <div class="icon-row">
+            <div class="icon-size"><img class="s120" src="assets/icon-site.png" width="120" height="120" alt="Icon site 120 pixeli"><span>120 px</span></div>
+            <div class="icon-size"><img class="s60" src="assets/icon-site.png" width="60" height="60" alt="Icon site 60 pixeli"><span>60 px</span></div>
+          </div>
+          <figcaption>Apple Touch și favicon</figcaption>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4 · Paletă de culori</h2>
+      <div class="swatches">
+        <figure class="swatch">
+          <div class="chip" style="background:#2C2016"></div>
+          <figcaption>
+            <strong>Espresso text</strong>
+            <code>#2C2016</code>
+            <em>Fundal închis și text monocrom</em>
+          </figcaption>
+        </figure>
+        <figure class="swatch">
+          <div class="chip" style="background:#2A1F16"></div>
+          <figcaption>
+            <strong>Espresso icon</strong>
+            <code>#2A1F16</code>
+            <em>Fundal icon aplicație</em>
+          </figcaption>
+        </figure>
+        <figure class="swatch">
+          <div class="chip outline" style="background:#FFF6ED"></div>
+          <figcaption>
+            <strong>Crem</strong>
+            <code>#FFF6ED</code>
+            <em>Fundal principal</em>
+          </figcaption>
+        </figure>
+        <figure class="swatch">
+          <div class="chip" style="background:#FF7A1A"></div>
+          <figcaption>
+            <strong>Portocaliu aprins</strong>
+            <code>#FF7A1A</code>
+            <em>„Spontan” și punctul de accent</em>
+          </figcaption>
+        </figure>
+        <figure class="swatch">
+          <div class="chip" style="background:#B95D33"></div>
+          <figcaption>
+            <strong>Portocaliu ars</strong>
+            <code>#B95D33</code>
+            <em>Text „LAST MINUTE”</em>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>5 · Fonturi · Nunito (Google Fonts, licență OFL)</h2>
+      <div class="fonts">
+        <div class="font-card">
+          <div class="tag ok">Font aprobat · Nunito Bold</div>
+          <div class="word">Spontan</div>
+          <div class="lm">Last Minute</div>
+          <p>Nunito Bold (700) — wordmark „Spontan”.<br>Nunito SemiBold (600), majuscule, spațiere largă — „LAST MINUTE”.</p>
+        </div>
+        <div class="font-card">
+          <div class="tag" style="color:var(--muted)">Greutăți și utilizare</div>
+          <p style="margin-top:0">Diacritice: ă â î ș ț · Ă Â Î Ș Ț.<br>Interfață: Nunito sau Inter.<br>Nunito ExtraBold a fost varianta anterioară, mai groasă, și nu se mai folosește pe logo.<br>Auriul (#EFB84D) nu face parte din paleta activă.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="download">
+      <h2 style="margin-bottom:8px">Pachet complet</h2>
+      <p>SVG, PNG, iconuri iOS / Android / web și fonturi, în arhiva versiunii 1.4.</p>
+      <a class="btn" href="assets/spontan-last-minute-logo.zip" download>Descarcă spontan-last-minute-logo.zip</a>
+    </div>
+
+    <footer>
+      Spontan Last Minute · versiunea 1.4 · 2 decembrie 2026 · fișiere vectoriale în pachetul de mai sus
+    </footer>
+  </div>
+</body>
+</html>
