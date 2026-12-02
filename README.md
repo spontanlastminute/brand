@@ -1,6 +1,6 @@
 # Spontan Last Minute — fișă de brand
 
-Pagină unică de identitate vizuală (versiunea 1.6). Se publică pe GitHub Pages, fără pas de build.
+Pagină unică de identitate vizuală (versiunea 1.7). Se publică pe GitHub Pages, fără pas de build.
 
 - `index.html` — pagina publică, în română
 - `assets/` — logo-uri SVG/PNG, iconuri și arhiva `spontan-last-minute-logo.zip`
