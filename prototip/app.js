@@ -44,11 +44,21 @@
     title: function (c) { return c.title; },
     titleDate: function (c) { return c.title + ' · ' + c.night; }
   };
+  function lei(n) {
+    var x = Math.round(n * 100) / 100;
+    var s = x.toFixed(2).replace('.', ',');
+    if (s.slice(-3) === ',00') s = s.slice(0, -3);
+    return s + ' lei';
+  }
+  function wonFee() { return Math.round(state.won.amount * 0.05 * 100) / 100; }
+  function wonNet() { return Math.round((state.won.amount - wonFee()) * 100) / 100; }
   var W = {
     title: function (c) { return c.title; },
     date: function (c) { return c.full + ' · 1 noapte'; },
-    amt: function () { return state.won.amount + ' lei'; },
-    card: function () { return 'Cardul salvat •••• 4242 · ' + state.won.amount + ' lei'; },
+    amt: function () { return lei(state.won.amount); },
+    fee: function () { return '− ' + lei(wonFee()); },
+    net: function () { return lei(wonNet()); },
+    card: function () { return 'Cardul salvat •••• 4242 · ' + lei(state.won.amount); },
     'in': function (c) { return 'Check-in: ' + c.checkin + ', de la 15:00'; },
     out: function (c) { return 'Check-out: ' + c.checkout + ', până la 11:00'; }
   };
@@ -220,6 +230,19 @@
     $('#rv-count').textContent = t.value.length;
   }
 
+  /* ---------- fereastră plată ---------- */
+  function openSheet() {
+    var sh = $('#pay-sheet');
+    sh.classList.add('open');
+    sh.setAttribute('aria-hidden', 'false');
+    renderAll(false);
+  }
+  function closeSheet() {
+    var sh = $('#pay-sheet');
+    sh.classList.remove('open');
+    sh.setAttribute('aria-hidden', 'true');
+  }
+
   /* ---------- evenimente ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -243,12 +266,15 @@
       setTimeout(function () { go('o-panou'); }, 380); return;
     }
     if (t.closest('#b-send')) { sendBid(); return; }
+    if ((el = t.closest('[data-open-sheet]'))) { openSheet(el.dataset.openSheet); return; }
+    if ((el = t.closest('[data-close-sheet]'))) { closeSheet(); return; }
     if ((el = t.closest('[data-star]'))) { setStars(+el.dataset.star); return; }
     if (t.closest('#rv-send')) { sendReview(); return; }
     if ((el = t.closest('[data-go]'))) { go(el.dataset.go, el.dataset.cabin); return; }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && e.target.id === 'b-input') { e.preventDefault(); sendBid(); }
+    if (e.key === 'Escape' && $('#pay-sheet').classList.contains('open')) { e.preventDefault(); closeSheet(); }
+    else if (e.key === 'Enter' && e.target.id === 'b-input') { e.preventDefault(); sendBid(); }
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); }
   });
   $('#b-input').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); $('#b-inp').classList.remove('err'); $('#b-min').classList.remove('errt'); });

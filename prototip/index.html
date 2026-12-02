@@ -113,7 +113,22 @@
 <h1 style="position:relative">Ai câștigat! <span class="em">🎉</span></h1><p style="position:relative">Licitația s-a închis. Plata a fost luată automat.</p></div>
 <article class="card res"><div class="ph" data-photo="w"><div class="pt"><b data-w="title"></b><span data-w="date"></span></div><div class="amt" data-w="amt"></div></div>
 <div class="ok"><div class="c">✓</div><div><b>Plată încasată automat</b><small data-w="card"></small></div></div></article>
-<div class="card safe"><span class="em">🛡️</span><div><b>Banii stau în siguranță până după check-in.</b> Cabanierul încasează în 1–2 zile, minus 5% comision. Fondurile sunt ținute de Stripe, nu de Spontan.</div></div>
+<section class="card paywin">
+<div class="paywin-hd"><b>Cum a mers plata</b><span class="ex">Plată simulată · prototip</span></div>
+<ul class="paywin-sum">
+<li><span>Total încasat la câștig</span><b data-w="amt"></b></li>
+<li><span>Comision Spontan 5%</span><b class="fee" data-w="fee"></b></li>
+<li class="net"><span>Cabanierul primește</span><b data-w="net"></b></li>
+</ul>
+<ol class="paywin-steps">
+<li class="done"><span class="dot">✓</span><div><b>Card verificat la licitare</b><small>Cardul a fost doar verificat, fără plată. •••• 4242 · exemplu</small></div></li>
+<li class="done"><span class="dot">✓</span><div><b>Plată luată la câștig</b><small>Comisionul de 5% se reține automat.</small></div></li>
+<li class="now"><span class="dot">⏳</span><div><b>Banii stau la Stripe</b><small>Până după check-in, nu la Spontan.</small></div></li>
+<li><span class="dot">4</span><div><b>Virament către cabanier</b><small>La 1–2 zile după check-in.</small></div></li>
+</ol>
+<p class="paywin-note"><span class="em">⚠️</span> Rezervare last-minute: fără rambursare după câștig.</p>
+<button type="button" class="btn w" data-open-sheet="pay">Detalii plată</button>
+</section>
 <section class="card rev"><h4>Adresa și contact — acum vizibile</h4>
 <div><span class="em">📍</span><span>Str. Exemplu nr. 12, Arieșeni, jud. Alba</span></div>
 <div><span class="em">📞</span><span>Telefon: 0755 000 000 <small>(exemplu)</small></span></div>
@@ -204,6 +219,15 @@
 <main>
 <div class="h1" style="font-size:22px;margin-top:2px">Plăți <span class="em">💸</span></div>
 <section class="card pay" style="margin-top:12px"><span class="em">🏦</span><div><b>Plată la 1–2 zile după check-in</b><small>Banii stau la Stripe până după check-in. Primești restul, minus 5% comision.</small></div></section>
+<div class="card paywin" style="margin-top:12px">
+<div class="paywin-hd"><b>Următoarea plată</b><span class="ex">Plată simulată · prototip</span></div>
+<ul class="paywin-sum">
+<li><span>Rezervare încasată</span><b data-w="amt"></b></li>
+<li><span>Comision Spontan 5%</span><b class="fee" data-w="fee"></b></li>
+<li class="net"><span>Tu primești după check-in</span><b data-w="net"></b></li>
+</ul>
+<p class="paywin-note" style="margin-bottom:0"><span class="em">⏳</span> Virament la 1–2 zile după check-in, din fondurile ținute de Stripe.</p>
+</div>
 <div class="sec2">Ultimele plăți · date exemplu</div>
 <div class="card mini" style="margin-top:0"><span class="em">✅</span><div><b>10 nov 2026</b><small>400 lei − 5% comision</small></div><div class="r">380 lei<small>plătit</small></div></div>
 <div class="card mini"><span class="em">✅</span><div><b>17 nov 2026</b><small>360 lei − 5% comision</small></div><div class="r">342 lei<small>plătit</small></div></div>
@@ -216,6 +240,27 @@
 <nav class="tabbar" id="tabs-owner" hidden><button class="tab" data-go="o-panou" data-tab="0"><span class="ib"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2.2"/><rect x="13" y="4" width="7" height="7" rx="2.2"/><rect x="4" y="13" width="7" height="7" rx="2.2"/><rect x="13" y="13" width="7" height="7" rx="2.2"/></svg></span><span>Panou</span></button><button class="tab" data-go="o-cabana" data-tab="1"><span class="ib"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/></svg></span><span>Cabana mea</span></button><button class="tab" data-go="o-oferte" data-tab="2"><span class="ib"><svg viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.8" cy="7" r="1"/><circle cx="4.8" cy="12" r="1"/><circle cx="4.8" cy="17" r="1"/></svg></span><span>Oferte</span></button><button class="tab" data-go="o-plati" data-tab="3"><span class="ib"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M3 10.5h18"/></svg></span><span>Plăți</span></button><div class="home"></div></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span id="toast-t"></span></div>
 
+
+<div class="sheet-root" id="pay-sheet" aria-hidden="true">
+  <button type="button" class="sheet-bg" data-close-sheet aria-label="Închide detaliile de plată"></button>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pay-sheet-t">
+    <div class="sheet-handle"></div>
+    <div class="paywin-hd"><h2 id="pay-sheet-t">Detalii plată</h2><span class="ex">Plată simulată · prototip</span></div>
+    <ul class="paywin-sum">
+      <li><span>Total încasat la câștig</span><b data-w="amt"></b></li>
+      <li><span>Comision Spontan 5%</span><b class="fee" data-w="fee"></b></li>
+      <li class="net"><span>Cabanierul primește</span><b data-w="net"></b></li>
+    </ul>
+    <ol class="paywin-steps sheet-steps">
+      <li class="done"><span class="dot">1</span><div><b>La licitare, cardul e doar verificat</b><small>Cardul a fost doar verificat la licitare, fără plată. •••• 4242 · exemplu</small></div></li>
+      <li class="done"><span class="dot">2</span><div><b>La câștig, plata se ia automat</b><small>Se încasează <span data-w="amt"></span>. Comisionul Spontan de 5% (<span data-w="fee"></span>) se reține automat, iar cabanierul urmează să primească <span data-w="net"></span>.</small></div></li>
+      <li class="done"><span class="dot">3</span><div><b>Fără rambursare după câștig</b><small>Fiind o rezervare last-minute, după ce ai câștigat anularea e fără rambursare. Înainte de închiderea licitației, oferta se putea retrage gratuit.</small></div></li>
+      <li class="now"><span class="dot">4</span><div><b>Banii stau la Stripe până după check-in</b><small>Fondurile sunt ținute de Stripe, nu de Spontan, până după sosirea la cabană.</small></div></li>
+      <li><span class="dot">5</span><div><b>Cabanierul e plătit la 1–2 zile după check-in</b><small>Primește restul, minus comisionul de 5%.</small></div></li>
+    </ol>
+    <button type="button" class="btn p" data-close-sheet style="margin-top:14px">Am înțeles</button>
+  </div>
+</div>
 <div id="splash" role="img" aria-label="Spontan Last Minute"><div class="sp-bg" aria-hidden="true"><div class="sp-bg-img"></div></div><div class="sp-scrim" aria-hidden="true"></div><div class="sp-lock"><img class="sp-icon" src="assets/icon.svg" alt="" width="64" height="64"><div class="sp-w" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">p</span><span style="--i:2">o</span><span style="--i:3">n</span><span style="--i:4">t</span><span style="--i:5">a</span><span style="--i:6">n</span><span class="dot">.</span></div><div class="sp-s">LAST MINUTE</div></div></div>
 </div>
 <script src="app.js"></script>
