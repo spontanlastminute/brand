@@ -11,7 +11,7 @@
          bids: [{ n: 'Ofertant 3', a: 420, t: T0 }, { n: 'Ofertant 1', a: 400, t: T0 - 12 * M }, { n: 'Ofertant 2', a: 390, t: T0 - 40 * M }] },
     2: { id: 2, title: 'Cabana exemplu 2', photo: 'p2', night: 'vineri, 4 dec', full: 'vineri, 4 dec 2026', checkin: 'vineri, 4 dec', checkout: 'sâmbătă, 5 dec', min: 280, buy: 520, buyOn: true, end: T0 + 30 * H + 12 * M,
          bids: [{ n: 'Ofertant 1', a: 350, t: T0 }, { n: 'Ofertant 2', a: 330, t: T0 - 25 * M }, { n: 'Ofertant 3', a: 320, t: T0 - 65 * M }] },
-    3: { id: 3, title: 'Cabana exemplu 3', photo: 'p2 p3', night: 'vineri, 4 dec', full: 'vineri, 4 dec 2026', checkin: 'vineri, 4 dec', checkout: 'sâmbătă, 5 dec', min: 300, buy: 480, buyOn: true, end: T0 + 38 * H + 5 * M,
+    3: { id: 3, title: 'Cabana exemplu 3', photo: 'p3', night: 'vineri, 4 dec', full: 'vineri, 4 dec 2026', checkin: 'vineri, 4 dec', checkout: 'sâmbătă, 5 dec', min: 300, buy: 480, buyOn: true, end: T0 + 38 * H + 5 * M,
          bids: [{ n: 'Ofertant 2', a: 380, t: T0 }, { n: 'Ofertant 1', a: 360, t: T0 - 20 * M }, { n: 'Ofertant 3', a: 340, t: T0 - 70 * M }] },
     4: { id: 4, title: 'Cabana exemplu 1', photo: 'p1', night: 'vin–sâm, 4–5 dec', full: 'vin. 4 – sâm. 5 dec 2026', checkin: 'vineri, 4 dec', checkout: 'duminică, 6 dec', min: 900, buy: 1300, buyOn: true, nights: 2, pack: true, end: T0 + 40 * H + 6 * M,
          bids: [{ n: 'Ofertant 2', a: 960, t: T0 }, { n: 'Ofertant 1', a: 920, t: T0 - 18 * M }, { n: 'Ofertant 3', a: 900, t: T0 - 50 * M }] }

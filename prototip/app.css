@@ -293,8 +293,9 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 @keyframes heart{50%{transform:scale(1.25)}}
 .live i{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,122,26,.25)}50%{box-shadow:0 0 0 6px rgba(255,122,26,.08)}}
-.p1{background-image:url('https://komuna.ro/wp-content/uploads/2026/11/komuna-425.webp');background-position:center}
-.p2{background-image:url('https://komuna.ro/wp-content/uploads/2026/11/komuna-1691.webp');background-position:center 60%}
+.p1{background-image:url('assets/photos/cabana-1.jpg');background-position:center}
+.p2{background-image:url('assets/photos/cabana-2.jpg');background-position:center}
+.p3{background-image:url('assets/photos/cabana-3.jpg');background-position:center}
 .chip{border:0}
 .chip .chv{margin-left:auto}
 .filters .chip{width:auto;text-align:left}
@@ -424,7 +425,6 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
   .app>.tabbar{border-radius:26px 26px 0 0}
   #splash,.screen{border-radius:inherit}
 }
-.p3{background-image:url('https://komuna.ro/wp-content/uploads/2026/11/komuna-home-1839.webp');background-position:center}
 .top.own{gap:6px;padding:0 16px 0 20px}
 .top.own .lockup .n{font-size:22px}
 .top.own .ex{padding:3px 7px;font-size:9.5px}
